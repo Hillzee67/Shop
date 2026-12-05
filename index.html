@@ -59,12 +59,12 @@ import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot} from 
 
 /* ===== PASTE YOUR FIREBASE CONFIG HERE (see setup steps) ===== */
 const firebaseConfig = {
-  apiKey: "AIzaSyBAMX9ZhUv53DJsCIFAr390i_k1S8VRrhk",
-  authDomain: "family-shopping-4dc65.firebaseapp.com",
-  projectId: "family-shopping-4dc65",
-  storageBucket: "family-shopping-4dc65.firebasestorage.app",
-  messagingSenderId: "30342173503",
-  appId: "1:30342173503:web:bc355c5b114faaa603b98a"
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
 };
 /* ============================================================== */
 
@@ -92,7 +92,7 @@ function row(it){
  return r}
 
 function renderShop(v){
- const list=items.filter(i=>i.onList&&i.shop===tab).sort((a,b)=>a.createdAt-b.createdAt);
+ const list=items.filter(i=>i.onList&&i.shop===tab).sort((a,b)=>(a.checked?1:0)-(b.checked?1:0)||a.createdAt-b.createdAt);
  const inp=h("input",{type:"text",placeholder:"Add to "+names[tab]+"…",autocomplete:"off"});
  inp.setAttribute("list","dl");
  const go=()=>{const n=inp.value.trim();if(!n)return;inp.value="";
@@ -142,7 +142,7 @@ function renderRecipes(v){
   if(a)card.append(h("div",{class:"sub",textContent:names.shop1+": "+a}));
   if(b)card.append(h("div",{class:"sub",textContent:names.shop2+": "+b}));
   const add=h("button",{class:"go",style:"height:36px",textContent:"Add to list"});add.addEventListener("click",()=>addRecipe(r,add));
-  const del=h("button",{class:"x",textContent:"✕",title:"Delete recipe",on:{click:e=>{const x=e.currentTarget;if(x.dataset.sure)rdoc(r.id).delete();else{x.dataset.sure=1;x.textContent="Sure?";x.style.width="auto";setTimeout(()=>{x.dataset.sure="";x.textContent="✕"},3000)}}}});
+  const del=h("button",{class:"link",textContent:"Delete",title:"Delete recipe",on:{click:e=>{const x=e.currentTarget;if(x.dataset.sure)rdoc(r.id).delete();else{x.dataset.sure=1;x.textContent="Tap again to delete";setTimeout(()=>{x.dataset.sure="";x.textContent="Delete"},3000)}}}});
   card.append(h("div",{class:"acts"},add,h("button",{class:"link",textContent:"Edit",on:{click:()=>{editing=r;render()}}}),del));
   v.append(card)})}
 function renderHistory(v){
